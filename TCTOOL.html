@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Test Case Generator | Automated Testing Solution</title>
+  <meta name="description" content="Auto-generate comprehensive test cases from requirements, APIs, source code, or models. Save time and improve software quality.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Universal Test Case Generator">
+  <meta property="og:description" content="Auto-generate comprehensive test cases from requirements, APIs, source code, or models.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Universal Test Case Generator">
+  <meta name="twitter:description" content="Auto-generate comprehensive test cases from requirements, APIs, source code, or models.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✓</text></svg>">
+  
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f7fa;
+      --bg-tertiary: #e9ecef;
+      --text-primary: #212529;
+      --text-secondary: #495057;
+      --accent: #4361ee;
+      --accent-hover: #3a56d4;
+      --border: #dee2e6;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --code-bg: #f8f9fa;
+      --transition: all 0.3s ease;
+    }
+    
+    [data-theme="dark"] {
+      --bg-primary: #1a1a2e;
+      --bg-secondary: #16213e;
+      --bg-tertiary: #0f3460;
+      --text-primary: #f8f9fa;
+      --text-secondary: #adb5bd;
+      --accent: #4fbdba;
+      --accent-hover: #3ea9a7;
+      --border: #495057;
+      --shadow: rgba(0, 0, 0, 0.3);
+      --code-bg: #2d3748;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: var(--transition);
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Skip to content link for accessibility */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--accent);
+      color: white;
+      padding: 8px;
+      text-decoration: none;
+      z-index: 100;
+    }
+    
+    .skip-link:focus {
+      top: 0;
+    }
+    
+    /* Header */
+    header {
+      background-color: var(--bg-primary);
+      box-shadow: 0 2px 10px var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .nav-links {
+      display: none;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    
+    .cta-button {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .cta-button:hover {
+      background-color: var(--accent-hover);
+    }
+    
+    .theme-toggle {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 1.2rem;
+      margin-left: 1rem;
+    }
+    
+    /* Hero Section */
+    .hero {
+      padding: 4rem 0;
+      text-align: center;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+    }
+    
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .button {
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .button-primary {
+      background-color: var(--accent);
+      color: white;
+    }
+    
+    .button-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    
+    .button-secondary {
+      background-color: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    
+    .button-secondary:hover {
+      background-color: var(--accent);
+      color: white;
+    }
+    
+    /* Social Proof */
+    .social-proof {
+      padding: 2rem 0;
+      text-align: center;
+      background-color: var(--bg-secondary);
+    }
+    
+    .social-proof p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    .trusted-logos {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .logo-placeholder {
+      width: 80px;
+      height: 40px;
+      background-color: var(--bg-tertiary);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+    
+    /* Features Grid */
+    .features {
+      padding: 4rem 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .feature-card {
+      background-color: var(--bg-secondary);
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: white;
+    }
+    
+    /* How It Works */
+    .how-it-works {
+      padding: 4rem 0;
+      background-color: var(--bg-secondary);
+    }
+    
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      position: relative;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--border);
+      z-index: 1;
+    }
+    
+    .timeline-step {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 20%;
+    }
+    
+    .step-dot {
+      width: 60px;
+      height: 60px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: white;
+      font-weight: bold;
+    }
+    
+    /* Live Demo */
+    .demo {
+      padding: 4rem 0;
+    }
+    
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+    }
+    
+    .tab {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    
+    .tab.active {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .demo-input {
+      margin-bottom: 1.5rem;
+    }
+    
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 1rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-family: monospace;
+      resize: vertical;
+    }
+    
+    .sample-button {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: var(--transition);
+    }
+    
+    .sample-button:hover {
+      background-color: var(--border);
+    }
+    
+    .demo-output {
+      margin-top: 2rem;
+    }
+    
+    .test-cases-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    
+    .test-cases-table th,
+    .test-cases-table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .test-cases-table th {
+      background-color: var(--bg-secondary);
+      position: sticky;
+      top: 0;
+    }
+    
+    .test-cases-table tr:hover {
+      background-color: var(--bg-secondary);
+    }
+    
+    .json-preview {
+      background-color: var(--code-bg);
+      padding: 1rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      margin-top: 1rem;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    
+    .export-controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background-color: var(--bg-primary);
+      padding: 2rem;
+      border-radius: 8px;
+      max-width: 800px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .close-button {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    
+    /* Export Section */
+    .export-section {
+      padding: 4rem 0;
+      background-color: var(--bg-secondary);
+    }
+    
+    .export-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .export-card {
+      background-color: var(--bg-primary);
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px var(--shadow);
+      text-align: center;
+    }
+    
+    /* Pricing */
+    .pricing {
+      padding: 4rem 0;
+    }
+    
+    .pricing-toggle {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 30px;
+      margin: 0 1rem;
+    }
+    
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--bg-tertiary);
+      transition: var(--transition);
+      border-radius: 30px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: var(--transition);
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: var(--accent);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(30px);
+    }
+    
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .pricing-card {
+      background-color: var(--bg-secondary);
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+    
+    .pricing-card.featured {
+      border: 2px solid var(--accent);
+    }
+    
+    .price {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 1rem 0;
+    }
+    
+    .price-period {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+    
+    /* FAQ */
+    .faq {
+      padding: 4rem 0;
+      background-color: var(--bg-secondary);
+    }
+    
+    .accordion {
+      margin-top: 2rem;
+    }
+    
+    .accordion-item {
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .accordion-header {
+      padding: 1rem;
+      background-color: var(--bg-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .accordion-header:hover {
+      background-color: var(--bg-tertiary);
+    }
+    
+    .accordion-icon {
+      transition: transform 0.3s;
+    }
+    
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-content {
+      padding: 0 1rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    
+    .accordion-item.active .accordion-content {
+      padding: 1rem;
+      max-height: 500px;
+    }
+    
+    /* Contact/Footer */
+    .contact {
+      padding: 4rem 0;
+    }
+    
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-primary);
+    }
+    
+    footer {
+      background-color: var(--bg-tertiary);
+      padding: 2rem 0;
+      text-align: center;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+    
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--accent);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 4px;
+      box-shadow: 0 4px 6px var(--shadow);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.3s, opacity 0.3s;
+      z-index: 1000;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    /* Responsive */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      
+      .hero h1 {
+        font-size: 3rem;
+      }
+      
+      .timeline {
+        flex-direction: row;
+      }
+    }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Universal Test Case Generator",
+    "description": "Auto-generate comprehensive test cases from requirements, APIs, source code, or models.",
+    "url": "https://example.com",
+    "logo": "https://example.com/logo.png"
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 11H7V13H9V11Z" fill="currentColor"/>
+            <path d="M13 11H11V13H13V11Z" fill="currentColor"/>
+            <path d="M17 11H15V13H17V11Z" fill="currentColor"/>
+            <path d="M19 4H18V2H16V4H8V2H6V4H5C3.89 4 3.01 4.9 3.01 6L3 20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4ZM19 20H5V9H19V20Z" fill="currentColor"/>
+          </svg>
+          <span>Universal Test Case Generator</span>
+        </div>
+        
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#demo">Live Demo</a></li>
+          <li><a href="#export">Export</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <div>
+          <button class="cta-button">Try Demo</button>
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Generate Test Cases for Any Project.</h1>
+        <p>Automatically create comprehensive test cases from requirements, APIs, source code, or models. Save time, improve coverage, and ship quality software faster.</p>
+        <div class="hero-buttons">
+          <a href="#demo" class="button button-primary">Try Demo</a>
+          <button class="button button-secondary" id="download-html">Download HTML</button>
+        </div>
+      </div>
+    </section>
+    
+    <section class="social-proof">
+      <div class="container">
+        <p>Trusted by QA & Dev teams worldwide</p>
+        <div class="trusted-logos">
+          <div class="logo-placeholder">Logo 1</div>
+          <div class="logo-placeholder">Logo 2</div>
+          <div class="logo-placeholder">Logo 3</div>
+          <div class="logo-placeholder">Logo 4</div>
+          <div class="logo-placeholder">Logo 5</div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Powerful Features</h2>
+          <p>Everything you need to generate comprehensive test cases</p>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Requirement-based generation</h3>
+            <p>Transform user stories and requirements into test cases automatically.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">💻</div>
+            <h3>Code-based generation</h3>
+            <p>Analyze AST and symbolic execution to generate tests from source code.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <h3>Model-based generation</h3>
+            <p>Create tests from state machines and behavioral models.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🔢</div>
+            <h3>Input data & fuzzing</h3>
+            <p>Generate diverse test inputs with boundary values and fuzzing techniques.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Coverage goals & metrics</h3>
+            <p>Track and optimize test coverage across requirements, code, and models.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">📤</div>
+            <h3>Multiple export formats</h3>
+            <p>Export to CSV, JSON, TestRail, Selenium, and Postman collections.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section-title">
+          <h2>How It Works</h2>
+          <p>Simple process to generate comprehensive test cases</p>
+        </div>
+        
+        <div class="timeline">
+          <div class="timeline-step">
+            <div class="step-dot">1</div>
+            <h3>Input</h3>
+            <p>Provide requirements, API specs, code, or models</p>
+          </div>
+          
+          <div class="timeline-step">
+            <div class="step-dot">2</div>
+            <h3>Analysis</h3>
+            <p>AI analyzes structure and identifies test scenarios</p>
+          </div>
+          
+          <div class="timeline-step">
+            <div class="step-dot">3</div>
+            <h3>Generation</h3>
+            <p>Creates comprehensive test cases with steps and data</p>
+          </div>
+          
+          <div class="timeline-step">
+            <div class="step-dot">4</div>
+            <h3>Prioritization</h3>
+            <p>Ranks tests by risk, coverage, and business value</p>
+          </div>
+          
+          <div class="timeline-step">
+            <div class="step-dot">5</div>
+            <h3>Export</h3>
+            <p>Export to your preferred testing framework or tool</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="demo" id="demo">
+      <div class="container">
+        <div class="section-title">
+          <h2>Live Demo</h2>
+          <p>Try our test case generator with different input types</p>
+        </div>
+        
+        <div class="tabs" role="tablist">
+          <div class="tab active" role="tab" aria-selected="true" aria-controls="requirements-tab" tabindex="0">Requirements</div>
+          <div class="tab" role="tab" aria-selected="false" aria-controls="api-tab" tabindex="0">API (OpenAPI/JSON)</div>
+          <div class="tab" role="tab" aria-selected="false" aria-controls="code-tab" tabindex="0">Source Code</div>
+          <div class="tab" role="tab" aria-selected="false" aria-controls="state-tab" tabindex="0">State Machine</div>
+        </div>
+        
+        <div class="tab-content active" id="requirements-tab" role="tabpanel">
+          <div class="demo-input">
+            <textarea id="requirements-input" placeholder="Enter your requirements or user stories here..."></textarea>
+            <button class="sample-button" id="sample-requirements">Load Sample Requirements</button>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="api-tab" role="tabpanel">
+          <div class="demo-input">
+            <textarea id="api-input" placeholder="Enter your OpenAPI/JSON specification here..."></textarea>
+            <button class="sample-button" id="sample-api">Load Sample API</button>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="code-tab" role="tabpanel">
+          <div class="demo-input">
+            <textarea id="code-input" placeholder="Enter your source code here..."></textarea>
+            <button class="sample-button" id="sample-code">Load Sample Code</button>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="state-tab" role="tabpanel">
+          <div class="demo-input">
+            <textarea id="state-input" placeholder="Enter your state machine definition here..."></textarea>
+            <button class="sample-button" id="sample-state">Load Sample State Machine</button>
+          </div>
+        </div>
+        
+        <button class="button button-primary" id="generate-tests">Generate Test Cases</button>
+        
+        <div class="demo-output" id="demo-output" style="display: none;">
+          <h3>Generated Test Cases</h3>
+          <div class="export-controls">
+            <button class="button button-secondary" id="copy-json">Copy JSON</button>
+            <button class="button button-secondary" id="download-json">Download JSON</button>
+            <button class="button button-secondary" id="download-csv">Download CSV</button>
+            <button class="button button-secondary" id="open-runner">Open in Mini Runner</button>
+          </div>
+          
+          <table class="test-cases-table" id="test-cases-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Preconditions</th>
+                <th>Steps</th>
+                <th>Input</th>
+                <th>Expected Result</th>
+                <th>Priority</th>
+                <th>Coverage Tags</th>
+              </tr>
+            </thead>
+            <tbody id="test-cases-body">
+            </tbody>
+          </table>
+          
+          <h3>JSON Preview</h3>
+          <div class="json-preview" id="json-preview"></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="export-section" id="export">
+      <div class="container">
+        <div class="section-title">
+          <h2>Export Options</h2>
+          <p>Export your test cases to various formats and tools</p>
+        </div>
+        
+        <div class="export-options">
+          <div class="export-card">
+            <h3>Postman Collection</h3>
+            <p>Export as a Postman collection for API testing</p>
+            <button class="button button-primary" id="export-postman">Export</button>
+          </div>
+          
+          <div class="export-card">
+            <h3>Selenium</h3>
+            <p>Generate Selenium test scripts</p>
+            <button class="button button-primary" id="export-selenium">Export</button>
+          </div>
+          
+          <div class="export-card">
+            <h3>TestRail CSV</h3>
+            <p>Export in TestRail compatible CSV format</p>
+            <button class="button button-primary" id="export-testrail">Export</button>
+          </div>
+          
+          <div class="export-card">
+            <h3>Raw Formats</h3>
+            <p>JSON and CSV exports for maximum flexibility</p>
+            <button class="button button-primary" id="export-raw">Export</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <h2>Pricing</h2>
+          <p>Choose the plan that works for you</p>
+        </div>
+        
+        <div class="pricing-toggle">
+          <span>Monthly</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pricing-toggle">
+            <span class="slider"></span>
+          </label>
+          <span>Yearly (Save 20%)</span>
+        </div>
+        
+        <div class="pricing-cards">
+          <div class="pricing-card">
+            <h3>Free</h3>
+            <div class="price">$0<span class="price-period">/month</span></div>
+            <ul style="text-align: left; margin-bottom: 1.5rem;">
+              <li>Up to 10 test cases per generation</li>
+              <li>Basic input types</li>
+              <li>JSON export only</li>
+              <li>Community support</li>
+            </ul>
+            <button class="button button-primary" disabled title="Demo only">Get Started</button>
+          </div>
+          
+          <div class="pricing-card featured">
+            <h3>Pro</h3>
+            <div class="price">$29<span class="price-period">/month</span></div>
+            <ul style="text-align: left; margin-bottom: 1.5rem;">
+              <li>Unlimited test cases</li>
+              <li>All input types</li>
+              <li>All export formats</li>
+              <li>Priority support</li>
+              <li>Advanced analytics</li>
+            </ul>
+            <button class="button button-primary" disabled title="Demo only">Start Free Trial</button>
+          </div>
+          
+          <div class="pricing-card">
+            <h3>Enterprise</h3>
+            <div class="price">Custom</div>
+            <ul style="text-align: left; margin-bottom: 1.5rem;">
+              <li>Everything in Pro</li>
+              <li>Self-hosted option</li>
+              <li>SSO integration</li>
+              <li>Dedicated support</li>
+              <li>Custom integrations</li>
+            </ul>
+            <button class="button button-primary" disabled title="Demo only">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>Frequently Asked Questions</h2>
+          <p>Find answers to common questions about our test case generator</p>
+        </div>
+        
+        <div class="accordion">
+          <div class="accordion-item">
+            <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+              <h3>How does the test case generation work?</h3>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Our tool uses advanced AI algorithms to analyze your input, whether it's requirements, API specs, source code, or state machines. It identifies potential test scenarios, edge cases, and business logic to generate comprehensive test cases with steps, inputs, and expected results.</p>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+              <h3>What kind of coverage does it provide?</h3>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Our generator provides multiple types of coverage including requirement coverage, code coverage (branch, statement, path), API coverage (endpoints, parameters, status codes), and model coverage (states, transitions). It also includes boundary value analysis and equivalence partitioning.</p>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+              <h3>Are there any limitations on input size?</h3>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>The Free plan has a limit of 10 test cases per generation. Pro and Enterprise plans have no limitations on input size or the number of test cases generated. For very large projects, we recommend the Enterprise plan with self-hosting options.</p>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+              <h3>How do you handle data privacy and security?</h3>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>We take data privacy seriously. All data is encrypted in transit and at rest. We never share your code or requirements with third parties. For Enterprise customers, we offer self-hosted options where your data never leaves your infrastructure.</p>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+              <h3>What integrations are available?</h3>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>We support direct integrations with popular tools like TestRail, Jira, Postman, and Selenium. We also provide APIs and webhooks for custom integrations. Enterprise customers can request custom integrations with their internal tools.</p>
+            </div>
+          </div>
+          
+          <div class="accordion-item">
+            <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+              <h3>What's on your roadmap?</h3>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>We're constantly improving our tool. Upcoming features include visual test case editing, test execution tracking, AI-based test optimization, integration with more CI/CD tools, and support for additional programming languages and frameworks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact Us</h2>
+          <p>Have questions? We'd love to hear from you</p>
+        </div>
+        
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" class="form-control" rows="5" required></textarea>
+          </div>
+          
+          <button type="submit" class="button button-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Documentation</a>
+        <a href="#">Support</a>
+      </div>
+      <p>&copy; 2023 Universal Test Case Generator. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <!-- Mini Runner Modal -->
+  <div class="modal" id="runner-modal" role="dialog" aria-labelledby="runner-title" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="runner-title">Mini Test Runner</h2>
+        <button class="close-button" id="close-runner" aria-label="Close modal">&times;</button>
+      </div>
+      
+      <div id="runner-stats" style="margin-bottom: 1rem;">
+        <p>Progress: <span id="progress-percent">0%</span> | Pass Rate: <span id="pass-rate">0%</span></p>
+      </div>
+      
+      <div id="runner-tests" style="max-height: 400px; overflow-y: auto;">
+        <!-- Test cases will be populated here -->
+      </div>
+      
+      <div style="margin-top: 1rem;">
+        <button class="button button-primary" id="export-results">Export Results</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+  
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.querySelector('.theme-icon');
+    
+    // Check for saved theme preference or default to light
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    updateThemeIcon(currentTheme);
+    
+    themeToggle.addEventListener('click', () => {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const newTheme = theme === 'light' ? 'dark' : 'light';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+    
+    function updateThemeIcon(theme) {
+      themeIcon.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          const headerHeight = document.querySelector('header').offsetHeight;
+          const targetPosition = targetElement.offsetTop - headerHeight - 20;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Tabs functionality
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabId = tab.getAttribute('aria-controls');
+        
+        // Deactivate all tabs and contents
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tabContents.forEach(content => {
+          content.classList.remove('active');
+        });
+        
+        // Activate selected tab and content
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tabId).classList.add('active');
+      });
+      
+      // Keyboard navigation for tabs
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          tab.click();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const nextTab = tab.nextElementSibling || tabs[0];
+          nextTab.focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prevTab = tab.previousElementSibling || tabs[tabs.length - 1];
+          prevTab.focus();
+        }
+      });
+    });
+    
+    // Sample data
+    const sampleRequirements = `As a user, I want to be able to register for an account with my email and password.
+As a user, I want to be able to log in with my email and password.
+As a user, I want to be able to reset my password if I forget it.
+As an admin, I want to be able to view all registered users.
+As an admin, I want to be able to delete a user account.
+As a user, I want to receive a confirmation email after registering.`;
+    
+    const sampleAPI = `{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "User API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/users": {
+      "get": {
+        "summary": "Get all users",
+        "responses": {
+          "200": {
+            "description": "A list of users"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User created successfully"
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "summary": "Get a user by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User details"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a user",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "User deleted successfully"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
+      }
+    }
+  }
+}`;
+    
+    const sampleCode = `function validateUser(email, password) {
+  // Check if email is valid
+  if (!email || !email.includes('@')) {
+    return { valid: false, error: 'Invalid email' };
+  }
+  
+  // Check if password meets requirements
+  if (!password || password.length < 8) {
+    return { valid: false, error: 'Password must be at least 8 characters' };
+  }
+  
+  // Check if password contains at least one number
+  if (!/\d/.test(password)) {
+    return { valid: false, error: 'Password must contain at least one number' };
+  }
+  
+  // Check if password contains at least one uppercase letter
+  if (!/[A-Z]/.test(password)) {
+    return { valid: false, error: 'Password must contain at least one uppercase letter' };
+  }
+  
+  // If all checks pass
+  return { valid: true };
+}
+
+function createUser(userData) {
+  // Validate user data
+  const validation = validateUser(userData.email, userData.password);
+  if (!validation.valid) {
+    return { success: false, error: validation.error };
+  }
+  
+  // Check if user already exists
+  const existingUser = findUserByEmail(userData.email);
+  if (existingUser) {
+    return { success: false, error: 'User already exists' };
+  }
+  
+  // Create new user
+  const newUser = {
+    id: generateUserId(),
+    email: userData.email,
+    name: userData.name || '',
+    createdAt: new Date()
+  };
+  
+  // Save user to database
+  saveUser(newUser);
+  
+  return { success: true, user: newUser };
+}`;
+    
+    const sampleState = `{
+  "states": ["logged_out", "logged_in", "password_reset", "account_locked"],
+  "initialState": "logged_out",
+  "transitions": [
+    {
+      "from": "logged_out",
+      "to": "logged_in",
+      "event": "login",
+      "conditions": ["valid_credentials"]
+    },
+    {
+      "from": "logged_out",
+      "to": "password_reset",
+      "event": "forgot_password"
+    },
+    {
+      "from": "password_reset",
+      "to": "logged_out",
+      "event": "reset_password"
+    },
+    {
+      "from": "logged_in",
+      "to": "logged_out",
+      "event": "logout"
+    },
+    {
+      "from": "logged_in",
+      "to": "account_locked",
+      "event": "failed_login_attempts",
+      "conditions": ["attempts_exceeded"]
+    },
+    {
+      "from": "account_locked",
+      "to": "logged_out",
+      "event": "unlock_account"
+    }
+  ]
+}`;
+    
+    // Load sample data buttons
+    document.getElementById('sample-requirements').addEventListener('click', () => {
+      document.getElementById('requirements-input').value = sampleRequirements;
+    });
+    
+    document.getElementById('sample-api').addEventListener('click', () => {
+      document.getElementById('api-input').value = sampleAPI;
+    });
+    
+    document.getElementById('sample-code').addEventListener('click', () => {
+      document.getElementById('code-input').value = sampleCode;
+    });
+    
+    document.getElementById('sample-state').addEventListener('click', () => {
+      document.getElementById('state-input').value = sampleState;
+    });
+    
+    // Generate test cases
+    document.getElementById('generate-tests').addEventListener('click', () => {
+      const activeTab = document.querySelector('.tab.active').getAttribute('aria-controls');
+      let input = '';
+      
+      switch (activeTab) {
+        case 'requirements-tab':
+          input = document.getElementById('requirements-input').value;
+          break;
+        case 'api-tab':
+          input = document.getElementById('api-input').value;
+          break;
+        case 'code-tab':
+          input = document.getElementById('code-input').value;
+          break;
+        case 'state-tab':
+          input = document.getElementById('state-input').value;
+          break;
+      }
+      
+      if (!input.trim()) {
+        showToast('Please provide input for test generation');
+        return;
+      }
+      
+      // Save input to localStorage
+      localStorage.setItem(`lastInput_${activeTab}`, input);
+      
+      // Generate test cases based on input type
+      let testCases = [];
+      
+      switch (activeTab) {
+        case 'requirements-tab':
+          testCases = generateFromRequirements(input);
+          break;
+        case 'api-tab':
+          testCases = generateFromAPI(input);
+          break;
+        case 'code-tab':
+          testCases = generateFromCode(input);
+          break;
+        case 'state-tab':
+          testCases = generateFromState(input);
+          break;
+      }
+      
+      // Display test cases
+      displayTestCases(testCases);
+    });
+    
+    // Load last input for each tab
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = ['requirements-tab', 'api-tab', 'code-tab', 'state-tab'];
+      tabs.forEach(tabId => {
+        const lastInput = localStorage.getItem(`lastInput_${tabId}`);
+        if (lastInput) {
+          const inputId = tabId.replace('-tab', '-input');
+          document.getElementById(inputId).value = lastInput;
+        }
+      });
+    });
+    
+    // Test case generation functions
+    function generateFromRequirements(input) {
+      const testCases = [];
+      const lines = input.split('\n').filter(line => line.trim());
+      
+      lines.forEach((line, index) => {
+        const id = `REQ-${index + 1}`;
+        const title = `Verify: ${line.replace(/As a .*?, I want to /, '').replace(/\.?$/, '')}`;
+        const role = line.match(/As a (.*?),/)?.[1] || 'User';
+        const action = line.match(/I want to (.*?)(?: so that|$)/)?.[1] || '';
+        
+        testCases.push({
+          id,
+          title,
+          preconditions: `User is logged in as ${role}`,
+          steps: `1. Navigate to relevant page\n2. Perform action: ${action}\n3. Verify expected outcome`,
+          input: 'Valid user credentials',
+          expectedResult: 'Action is completed successfully',
+          priority: index < 3 ? 'High' : 'Medium',
+          coverageTags: 'requirement, user-story'
+        });
+        
+        // Add negative test case for each requirement
+        testCases.push({
+          id: `REQ-${index + 1}-NEG`,
+          title: `Verify error handling: ${line.replace(/As a .*?, I want to /, '').replace(/\.?$/, '')}`,
+          preconditions: `User is logged in as ${role}`,
+          steps: `1. Navigate to relevant page\n2. Attempt action with invalid input\n3. Verify error handling`,
+          input: 'Invalid input data',
+          expectedResult: 'Appropriate error message is displayed',
+          priority: 'Medium',
+          coverageTags: 'requirement, negative, error-handling'
+        });
+      });
+      
+      return testCases;
+    }
+    
+    function generateFromAPI(input) {
+      const testCases = [];
+      try {
+        const apiSpec = JSON.parse(input);
+        const paths = apiSpec.paths || {};
+        
+        Object.keys(paths).forEach(path => {
+          Object.keys(paths[path]).forEach(method => {
+            const operation = paths[path][method];
+            const operationId = operation.operationId || `${method.toUpperCase()} ${path}`;
+            const id = `API-${method.toUpperCase()}-${path.replace(/\//g, '-')}`;
+            
+            // Positive test case
+            testCases.push({
+              id,
+              title: `Verify ${operationId} - Success`,
+              preconditions: 'API is running and accessible',
+              steps: `1. Send ${method.toUpperCase()} request to ${path}\n2. Include valid request body if required\n3. Verify response`,
+              input: 'Valid request parameters and body',
+              expectedResult: '200 OK response with expected data',
+              priority: 'High',
+              coverageTags: 'api, positive, endpoint'
+            });
+            
+            // Negative test cases
+            testCases.push({
+              id: `${id}-AUTH`,
+              title: `Verify ${operationId} - Unauthorized`,
+              preconditions: 'API is running and accessible',
+              steps: `1. Send ${method.toUpperCase()} request to ${path} without authentication\n2. Verify response`,
+              input: 'Missing or invalid authentication',
+              expectedResult: '401 Unauthorized response',
+              priority: 'Medium',
+              coverageTags: 'api, negative, auth'
+            });
+            
+            testCases.push({
+              id: `${id}-INVAL`,
+              title: `Verify ${operationId} - Invalid Input`,
+              preconditions: 'API is running and accessible',
+              steps: `1. Send ${method.toUpperCase()} request to ${path} with invalid parameters\n2. Verify response`,
+              input: 'Invalid request parameters or body',
+              expectedResult: '400 Bad Request response',
+              priority: 'Medium',
+              coverageTags: 'api, negative, validation'
+            });
+          });
+        });
+      } catch (e) {
+        // Fallback for invalid JSON
+        testCases.push({
+          id: 'API-ERROR',
+          title: 'Verify API error handling',
+          preconditions: 'API is running',
+          steps: '1. Send request with invalid format\n2. Verify error response',
+          input: 'Malformed request',
+          expectedResult: 'Appropriate error response',
+          priority: 'High',
+          coverageTags: 'api, error-handling'
+        });
+      }
+      
+      return testCases;
+    }
+    
+    function generateFromCode(input) {
+      const testCases = [];
+      const functions = input.match(/function\s+(\w+)\s*\(([^)]*)\)\s*{/g) || [];
+      
+      functions.forEach((funcMatch, index) => {
+        const funcName = funcMatch.match(/function\s+(\w+)/)[1];
+        const params = funcMatch.match(/function\s+\w+\s*\(([^)]*)\)/)[1];
+        
+        // Positive test case
+        testCases.push({
+          id: `CODE-${funcName}-POS`,
+          title: `Verify ${funcName} function - Valid Input`,
+          preconditions: 'Function is available in scope',
+          steps: `1. Call ${funcName} with valid parameters\n2. Verify return value`,
+          input: 'Valid parameters: ' + params,
+          expectedResult: 'Function returns expected result',
+          priority: 'High',
+          coverageTags: 'code, positive, function'
+        });
+        
+        // Negative test cases
+        testCases.push({
+          id: `CODE-${funcName}-NEG`,
+          title: `Verify ${funcName} function - Invalid Input`,
+          preconditions: 'Function is available in scope',
+          steps: `1. Call ${funcName} with invalid parameters\n2. Verify error handling`,
+          input: 'Invalid parameters',
+          expectedResult: 'Function handles errors appropriately',
+          priority: 'Medium',
+          coverageTags: 'code, negative, error-handling'
+        });
+        
+        // Edge case test
+        testCases.push({
+          id: `CODE-${funcName}-EDGE`,
+          title: `Verify ${funcName} function - Edge Cases`,
+          preconditions: 'Function is available in scope',
+          steps: `1. Call ${funcName} with boundary values\n2. Verify behavior`,
+          input: 'Boundary value parameters',
+          expectedResult: 'Function handles edge cases correctly',
+          priority: 'Medium',
+          coverageTags: 'code, edge-case, boundary'
+        });
+      });
+      
+      // If no functions found, add generic test cases
+      if (functions.length === 0) {
+        testCases.push({
+          id: 'CODE-GENERIC',
+          title: 'Verify code execution',
+          preconditions: 'Code environment is set up',
+          steps: '1. Execute code\n2. Verify behavior',
+          input: 'Code input',
+          expectedResult: 'Code executes without errors',
+          priority: 'High',
+          coverageTags: 'code, execution'
+        });
+      }
+      
+      return testCases;
+    }
+    
+    function generateFromState(input) {
+      const testCases = [];
+      try {
+        const stateMachine = JSON.parse(input);
+        const states = stateMachine.states || [];
+        const transitions = stateMachine.transitions || [];
+        
+        // Test each state
+        states.forEach(state => {
+          testCases.push({
+            id: `STATE-${state}`,
+            title: `Verify state: ${state}`,
+            preconditions: `System is in state: ${state}`,
+            steps: `1. Verify system is in ${state} state\n2. Check state-specific behaviors`,
+            input: 'State verification',
+            expectedResult: `System correctly maintains ${state} state`,
+            priority: 'Medium',
+            coverageTags: 'state, verification'
+          });
+        });
+        
+        // Test each valid transition
+        transitions.forEach((transition, index) => {
+          testCases.push({
+            id: `TRANS-${index + 1}`,
+            title: `Verify transition: ${transition.from} → ${transition.to}`,
+            preconditions: `System is in state: ${transition.from}`,
+            steps: `1. Trigger event: ${transition.event}\n2. Verify state transition`,
+            input: `Event: ${transition.event}`,
+            expectedResult: `System transitions to ${transition.to} state`,
+            priority: 'High',
+            coverageTags: 'transition, positive'
+          });
+          
+          // Test invalid transition
+          testCases.push({
+            id: `TRANS-${index + 1}-INV`,
+            title: `Verify invalid transition from ${transition.from}`,
+            preconditions: `System is in state: ${transition.from}`,
+            steps: `1. Trigger invalid event\n2. Verify system remains in current state`,
+            input: 'Invalid event for current state',
+            expectedResult: `System remains in ${transition.from} state`,
+            priority: 'Medium',
+            coverageTags: 'transition, negative'
+          });
+        });
+      } catch (e) {
+        // Fallback for invalid JSON
+        testCases.push({
+          id: 'STATE-ERROR',
+          title: 'Verify state machine error handling',
+          preconditions: 'State machine is initialized',
+          steps: '1. Provide invalid state machine definition\n2. Verify error handling',
+          input: 'Invalid state machine',
+          expectedResult: 'Appropriate error response',
+          priority: 'High',
+          coverageTags: 'state, error-handling'
+        });
+      }
+      
+      return testCases;
+    }
+    
+    // Display test cases
+    function displayTestCases(testCases) {
+      const outputSection = document.getElementById('demo-output');
+      const tableBody = document.getElementById('test-cases-body');
+      const jsonPreview = document.getElementById('json-preview');
+      
+      // Clear previous results
+      tableBody.innerHTML = '';
+      
+      // Populate table
+      testCases.forEach(testCase => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${testCase.id}</td>
+          <td>${testCase.title}</td>
+          <td>${testCase.preconditions}</td>
+          <td>${testCase.steps}</td>
+          <td>${testCase.input}</td>
+          <td>${testCase.expectedResult}</td>
+          <td>${testCase.priority}</td>
+          <td>${testCase.coverageTags}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+      
+      // Update JSON preview
+      jsonPreview.textContent = JSON.stringify(testCases, null, 2);
+      
+      // Store test cases for export
+      window.generatedTestCases = testCases;
+      
+      // Show output section
+      outputSection.style.display = 'block';
+      
+      // Scroll to output
+      outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      
+      showToast(`Generated ${testCases.length} test cases`);
+    }
+    
+    // Export functionality
+    document.getElementById('copy-json').addEventListener('click', () => {
+      if (!window.generatedTestCases) {
+        showToast('No test cases to copy');
+        return;
+      }
+      
+      const json = JSON.stringify(window.generatedTestCases, null, 2);
+      copyToClipboard(json);
+      showToast('JSON copied to clipboard');
+    });
+    
+    document.getElementById('download-json').addEventListener('click', () => {
+      if (!window.generatedTestCases) {
+        showToast('No test cases to download');
+        return;
+      }
+      
+      const json = JSON.stringify(window.generatedTestCases, null, 2);
+      downloadFile(json, 'test-cases.json', 'application/json');
+      showToast('JSON downloaded');
+    });
+    
+    document.getElementById('download-csv').addEventListener('click', () => {
+      if (!window.generatedTestCases) {
+        showToast('No test cases to download');
+        return;
+      }
+      
+      const csv = convertToCSV(window.generatedTestCases);
+      downloadFile(csv, 'test-cases.csv', 'text/csv');
+      showToast('CSV downloaded');
+    });
+    
+    document.getElementById('export-postman').addEventListener('click', () => {
+      if (!window.generatedTestCases) {
+        showToast('No test cases to export');
+        return;
+      }
+      
+      const postmanCollection = {
+        info: {
+          name: "Generated Test Cases",
+          schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+        },
+        item: []
+      };
+      
+      window.generatedTestCases.forEach(testCase => {
+        postmanCollection.item.push({
+          name: testCase.title,
+          request: {
+            method: "GET",
+            header: [],
+            url: {
+              raw: "https://example.com/api",
+              protocol: "https",
+              host: ["example", "com"],
+              path: ["api"]
+            },
+            description: `ID: ${testCase.id}\nPreconditions: ${testCase.preconditions}\nSteps: ${testCase.steps}\nInput: ${testCase.input}\nExpected Result: ${testCase.expectedResult}\nPriority: ${testCase.priority}\nCoverage Tags: ${testCase.coverageTags}`
+          }
+        });
+      });
+      
+      const json = JSON.stringify(postmanCollection, null, 2);
+      downloadFile(json, 'postman-collection.json', 'application/json');
+      showToast('Postman collection exported');
+    });
+    
+    document.getElementById('export-selenium').addEventListener('click', () => {
+      if (!window.generatedTestCases) {
+        showToast('No test cases to export');
+        return;
+      }
+      
+      let seleniumScript = `from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+import unittest
+
+class GeneratedTests(unittest.TestCase):
+    def setUp(self):
+        self.driver = webdriver.Chrome()
+        self.driver.implicitly_wait(10)
+    
+    def tearDown(self):
+        self.driver.quit()
+    
+`;
+      
+      window.generatedTestCases.forEach((testCase, index) => {
+        seleniumScript += `    def test_${index + 1}(self):
+        """${testCase.title}"""
+        # Preconditions: ${testCase.preconditions}
+        # Steps: ${testCase.steps.replace(/\n/g, ' ')}
+        # Expected: ${testCase.expectedResult}
+        
+        # TODO: Implement test steps based on your application
+        self.driver.get("https://example.com")
+        
+        # Example: Find an element and interact with it
+        # element = self.driver.find_element(By.ID, "some-id")
+        # element.click()
+        
+        # Add assertions based on expected results
+        # self.assertIn("Expected Text", self.driver.title)
+        
+        # Placeholder assertion - replace with actual assertions
+        self.assertTrue(True)
+    
+`;
+      });
+      
+      seleniumScript += `if __name__ == "__main__":
+    unittest.main()`;
+      
+      downloadFile(seleniumScript, 'selenium-tests.py', 'text/plain');
+      showToast('Selenium script exported');
+    });
+    
+    document.getElementById('export-testrail').addEventListener('click', () => {
+      if (!window.generatedTestCases) {
+        showToast('No test cases to export');
+        return;
+      }
+      
+      let csv = 'Title,Type,Priority,Estimate,References,Custom_automation_status\n';
+      
+      window.generatedTestCases.forEach(testCase => {
+        csv += `"${testCase.title}",Automated,${testCase.priority},,"${testCase.id}",Automated\n`;
+      });
+      
+      downloadFile(csv, 'testrail-import.csv', 'text/csv');
+      showToast('TestRail CSV exported');
+    });
+    
+    document.getElementById('export-raw').addEventListener('click', () => {
+      if (!window.generatedTestCases) {
+        showToast('No test cases to export');
+        return;
+      }
+      
+      // Create a simple HTML page with download links
+      const html = `
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Export Test Cases</title>
+</head>
+<body>
+  <h1>Export Test Cases</h1>
+  <p>Download your test cases in various formats:</p>
+  <ul>
+    <li><a href="data:application/json;base64,${btoa(JSON.stringify(window.generatedTestCases, null, 2))}" download="test-cases.json">JSON</a></li>
+    <li><a href="data:text/csv;base64,${btoa(convertToCSV(window.generatedTestCases))}" download="test-cases.csv">CSV</a></li>
+  </ul>
+</body>
+</html>`;
+      
+      downloadFile(html, 'export-test-cases.html', 'text/html');
+      showToast('Export page created');
+    });
+    
+    // Mini Runner Modal
+    const runnerModal = document.getElementById('runner-modal');
+    const closeRunner = document.getElementById('close-runner');
+    const openRunner = document.getElementById('open-runner');
+    
+    openRunner.addEventListener('click', () => {
+      if (!window.generatedTestCases) {
+        showToast('No test cases to run');
+        return;
+      }
+      
+      // Populate runner with test cases
+      const runnerTests = document.getElementById('runner-tests');
+      runnerTests.innerHTML = '';
+      
+      window.generatedTestCases.forEach((testCase, index) => {
+        const testDiv = document.createElement('div');
+        testDiv.style.marginBottom = '1rem';
+        testDiv.style.padding = '1rem';
+        testDiv.style.backgroundColor = 'var(--bg-secondary)';
+        testDiv.style.borderRadius = '4px';
+        testDiv.innerHTML = `
+          <h4>${testCase.title}</h4>
+          <p>ID: ${testCase.id} | Priority: ${testCase.priority}</p>
+          <div style="margin-top: 0.5rem;">
+            <button class="button" data-test="${index}" data-status="pass" style="background-color: var(--success); color: white; margin-right: 0.5rem;">Pass</button>
+            <button class="button" data-test="${index}" data-status="fail" style="background-color: var(--danger); color: white; margin-right: 0.5rem;">Fail</button>
+            <button class="button" data-test="${index}" data-status="blocked" style="background-color: var(--warning); color: white;">Blocked</button>
+          </div>
+        `;
+        runnerTests.appendChild(testDiv);
+      });
+      
+      // Add event listeners to status buttons
+      document.querySelectorAll('[data-status]').forEach(button => {
+        button.addEventListener('click', () => {
+          const testIndex = button.getAttribute('data-test');
+          const status = button.getAttribute('data-status');
+          
+          // Update test status
+          if (!window.testResults) {
+            window.testResults = {};
+          }
+          window.testResults[testIndex] = status;
+          
+          // Update button styles
+          const parentDiv = button.parentElement;
+          parentDiv.querySelectorAll('button').forEach(btn => {
+            btn.style.opacity = '0.5';
+          });
+          button.style.opacity = '1';
+          
+          // Update stats
+          updateRunnerStats();
+        });
+      });
+      
+      // Initialize test results
+      window.testResults = {};
+      updateRunnerStats();
+      
+      // Show modal
+      runnerModal.classList.add('active');
+      runnerModal.setAttribute('aria-hidden', 'false');
+      
+      // Focus trap
+      const focusableElements = runnerModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      
+      firstElement.focus();
+      
+      runnerModal.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          if (e.shiftKey) {
+            if (document.activeElement === firstElement) {
+              e.preventDefault();
+              lastElement.focus();
+            }
+          } else {
+            if (document.activeElement === lastElement) {
+              e.preventDefault();
+              firstElement.focus();
+            }
+          }
+        } else if (e.key === 'Escape') {
+          closeRunnerModal();
+        }
+      });
+    });
+    
+    closeRunner.addEventListener('click', closeRunnerModal);
+    
+    function closeRunnerModal() {
+      runnerModal.classList.remove('active');
+      runnerModal.setAttribute('aria-hidden', 'true');
+    }
+    
+    function updateRunnerStats() {
+      const totalTests = window.generatedTestCases ? window.generatedTestCases.length : 0;
+      const completedTests = window.testResults ? Object.keys(window.testResults).length : 0;
+      const passedTests = window.testResults ? Object.values(window.testResults).filter(status => status === 'pass').length : 0;
+      
+      const progressPercent = totalTests > 0 ? Math.round((completedTests / totalTests) * 100) : 0;
+      const passRate = completedTests > 0 ? Math.round((passedTests / completedTests) * 100) : 0;
+      
+      document.getElementById('progress-percent').textContent = `${progressPercent}%`;
+      document.getElementById('pass-rate').textContent = `${passRate}%`;
+    }
+    
+    document.getElementById('export-results').addEventListener('click', () => {
+      if (!window.testResults || Object.keys(window.testResults).length === 0) {
+        showToast('No test results to export');
+        return;
+      }
+      
+      let csv = 'Test ID,Title,Status,Priority,Coverage Tags\n';
+      
+      window.generatedTestCases.forEach((testCase, index) => {
+        const status = window.testResults[index] || 'Not Run';
+        csv += `"${testCase.id}","${testCase.title}","${status}","${testCase.priority}","${testCase.coverageTags}"\n`;
+      });
+      
+      downloadFile(csv, 'test-results.csv', 'text/csv');
+      showToast('Test results exported');
+    });
+    
+    // Download HTML
+    document.getElementById('download-html').addEventListener('click', () => {
+      const html = document.documentElement.outerHTML;
+      downloadFile(html, 'universal-test-case-generator.html', 'text/html');
+      showToast('HTML downloaded');
+    });
+    
+    // Accordion functionality
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    
+    accordionItems.forEach(item => {
+      const header = item.querySelector('.accordion-header');
+      
+      header.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        
+        // Close all accordion items on mobile
+        if (window.innerWidth < 768) {
+          accordionItems.forEach(i => i.classList.remove('active'));
+        }
+        
+        // Toggle current item
+        item.classList.toggle('active');
+        header.setAttribute('aria-expanded', !isActive);
+      });
+      
+      header.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          header.click();
+        }
+      });
+    });
+    
+    // Contact form
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      if (name && email && message) {
+        showToast('Thank you for your message! We\'ll get back to you soon.');
+        document.getElementById('contact-form').reset();
+      } else {
+        showToast('Please fill in all fields');
+      }
+    });
+    
+    // Pricing toggle
+    const pricingToggle = document.getElementById('pricing-toggle');
+    const priceElements = document.querySelectorAll('.price');
+    
+    pricingToggle.addEventListener('change', () => {
+      const isYearly = pricingToggle.checked;
+      
+      priceElements.forEach(priceEl => {
+        if (priceEl.textContent !== 'Custom') {
+          const monthlyPrice = parseFloat(priceEl.textContent.replace('$', ''));
+          const yearlyPrice = Math.round(monthlyPrice * 12 * 0.8); // 20% discount
+          priceEl.innerHTML = isYearly 
+            ? `$${yearlyPrice}<span class="price-period">/year</span>` 
+            : `$${monthlyPrice}<span class="price-period">/month</span>`;
+        }
+      });
+    });
+    
+    // Utility functions
+    function copyToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    
+    function downloadFile(content, filename, contentType) {
+      const blob = new Blob([content], { type: contentType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    
+    function convertToCSV(data) {
+      if (!data || data.length === 0) return '';
+      
+      const headers = Object.keys(data[0]);
+      let csv = headers.join(',') + '\n';
+      
+      data.forEach(item => {
+        const row = headers.map(header => {
+          let value = item[header] || '';
+          value = value.toString().replace(/"/g, '""');
+          if (value.includes(',') || value.includes('\n') || value.includes('"')) {
+            value = `"${value}"`;
+          }
+          return value;
+        });
+        csv += row.join(',') + '\n';
+      });
+      
+      return csv;
+    }
+    
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Simple router for hash links
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.substring(1);
+      if (hash) {
+        const targetElement = document.getElementById(hash);
+        if (targetElement) {
+          const headerHeight = document.querySelector('header').offsetHeight;
+          const targetPosition = targetElement.offsetTop - headerHeight - 20;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
